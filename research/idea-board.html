@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>/* ใช้ธีมเดียวกับเว็บหลัก */try{var _t=localStorage.getItem('pk_theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<title>กระดานไอเดีย · PKchemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0EA5A0;--teal-d:#0C8580;--teal-l:#E0F7F6;--text:#1E293B;--mut:#64748B;--line:#E2E8F0;--bg:#F6F8FA;--card:#fff;--warn:#B45309;--bad:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun','Prompt',system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-family:'Prompt',sans-serif;font-size:19px;font-weight:600;margin:0;flex:1;min-width:180px}
+header .who{font-size:14px;color:var(--mut)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-family:'Prompt',sans-serif;font-size:17px;font-weight:600;margin:0 0 10px}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:3px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--teal-d);background:var(--teal);color:#fff;border-radius:8px;padding:9px 16px;font-family:'Prompt',sans-serif;font-weight:500}
+button.ghost{background:#fff;color:var(--teal-d)}
+button.small{padding:4px 10px;font-size:14px}
+button{white-space:nowrap}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1;min-width:120px}
+.prompt{font-family:'Prompt',sans-serif;font-size:20px;font-weight:500;background:var(--teal-l);border-radius:10px;padding:14px 16px;margin:10px 0}
+.timer{font-family:'Prompt',sans-serif;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--teal-d)}
+.timer.end{color:var(--bad)}
+ol.ideas{padding-left:26px;margin:10px 0 0}
+ol.ideas li{padding:5px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+ol.ideas li button{float:right;margin-left:8px}
+.note{font-size:14px;color:var(--mut)}
+.msg{font-size:15px;padding:8px 12px;border-radius:8px;background:#FEF3C7;color:var(--warn);margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:#fff;color:var(--text);border-color:#CBD5E1}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sticky{border-radius:8px;padding:10px 12px;background:#FEF9C3;border:1px solid #FDE68A;font-size:16px;overflow-wrap:anywhere}
+.sticky small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:'Prompt',sans-serif;font-weight:500;background:#F1F5F9;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td input[type=text]{padding:5px 8px;min-width:150px}
+code.codebox{display:block;word-break:break-all;background:#F1F5F9;border-radius:8px;padding:10px;font-size:12px;max-height:120px;overflow:auto}
+[hidden]{display:none!important}
+.pk-home{font-family:'Prompt',sans-serif;font-size:14px;color:var(--teal-d,#0C8580);text-decoration:none;border:1px solid var(--line,#CBD5E1);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.pk-home:hover{background:var(--teal-l,#E0F7F6)}
+html[data-theme="dark"]{color-scheme:dark;--teal-d:#5EEAD4;--teal-l:#134E4A;--text:#E2E8F0;--mut:#94A3B8;--line:#334155;--bg:#0F172A;--card:#1E293B;--warn:#FCD34D;--bad:#FCA5A5;--ok:#86EFAC;--low:#FCD34D;--high:#FCA5A5}
+html[data-theme="dark"] input[type=text],html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=email],html[data-theme="dark"] input[type=password],html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0F172A;border-color:#475569}
+html[data-theme="dark"] button{border-color:#0EA5A0}
+html[data-theme="dark"] button.ghost,html[data-theme="dark"] .tabs button,html[data-theme="dark"] .levels button{background:transparent;color:var(--text);border-color:#475569}
+html[data-theme="dark"] button.ghost{color:var(--teal-d)}
+html[data-theme="dark"] .tabs button[aria-selected=true],html[data-theme="dark"] .levels button[aria-pressed=true]{background:#0EA5A0;color:#fff;border-color:#0EA5A0}
+html[data-theme="dark"] th{background:#0F172A}
+html[data-theme="dark"] code.codebox{background:#0F172A}
+html[data-theme="dark"] .msg{background:#422006}
+html[data-theme="dark"] .sticky{background:#422006;border-color:#92400E;color:#FEF3C7}
+html[data-theme="dark"] .res.ok{background:#14532D;border-color:#166534}
+html[data-theme="dark"] .res.low{background:#422006;border-color:#92400E}
+html[data-theme="dark"] .res.high{background:#450A0A;border-color:#7F1D1D}
+html[data-theme="dark"] .card svg>rect:first-of-type{fill:#0F172A}
+</style>
+</head>
+<body>
+<header>
+  <a class="pk-home" href="../index.html">← PKchemistry</a>
+  <h1>กระดานไอเดีย</h1>
+  <span class="who" id="who"></span>
+  <button class="ghost small" id="btnMode" hidden></button>
+</header>
+<main>
+
+<!-- ล็อกอิน (เฉพาะเมื่อเปิดผ่านเว็บและยังไม่ล็อกอิน) -->
+<section class="card" id="loginBox" hidden>
+  <h2>เข้าสู่ระบบด้วยบัญชี PKchemistry</h2>
+  <div class="row">
+    <div><label for="lgEmail">อีเมล</label><input type="email" id="lgEmail" autocomplete="username"></div>
+    <div><label for="lgPass">รหัสผ่าน</label><input type="password" id="lgPass" autocomplete="current-password"></div>
+    <div style="flex:0"><button id="lgBtn">เข้าสู่ระบบ</button></div>
+  </div>
+  <p class="note" id="lgMsg">ถ้ายังไม่มีบัญชี ให้สมัครที่หน้าเว็บหลักก่อน หรือกด "ใช้โดยไม่ล็อกอิน" แล้วส่งงานด้วยรหัสส่งงาน</p>
+  <button class="ghost small" id="lgSkip">ใช้โดยไม่ล็อกอิน</button>
+</section>
+
+<!-- นักเรียน -->
+<div id="studentView" hidden>
+  <section class="card">
+    <h2>ข้อมูลผู้ตอบ</h2>
+    <div class="row">
+      <div><label for="pfRoom">ห้อง (เช่น 5/1)</label><input type="text" id="pfRoom" inputmode="text" maxlength="6"></div>
+      <div><label for="pfNo">เลขที่</label><input type="text" id="pfNo" inputmode="numeric" maxlength="3"></div>
+      <div><label for="selPrompt">โจทย์</label><select id="selPrompt"></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="align-items:center">
+      <div style="flex:3"><div class="prompt" id="promptText"></div></div>
+      <div style="flex:0;text-align:center;min-width:110px"><div class="timer" id="timer">5:00</div><div class="note" id="timerNote">เวลาคิด</div></div>
+    </div>
+    <p class="note">เขียนให้ได้มากที่สุด ข้อละหนึ่งแนวคิด ไม่มีคำตอบผิด แนวคิดแปลกที่มีเหตุผลได้คะแนนมากกว่า</p>
+    <div id="startBox"><button id="btnStart">เริ่มจับเวลา</button></div>
+    <div id="inputBox" hidden>
+      <div class="row">
+        <div style="flex:5"><label for="ideaIn">แนวคิดของฉัน</label><input type="text" id="ideaIn" maxlength="200" autocomplete="off" placeholder="พิมพ์แล้วกด Enter"></div>
+        <div style="flex:0"><button id="btnAdd">เพิ่ม</button></div>
+      </div>
+    </div>
+    <div class="msg" id="endMsg" hidden>หมดเวลาแล้ว แนวคิดทั้งหมดถูกบันทึกไว้</div>
+    <ol class="ideas" id="ideaList"></ol>
+    <p class="note" id="saveState"></p>
+  </section>
+
+  <section class="card" id="codeBox" hidden>
+    <h2>ส่งงานด้วยรหัส</h2>
+    <p class="note">เครื่องนี้ไม่ได้ล็อกอิน คัดลอกรหัสด้านล่างส่งให้ครูตามช่องทางที่ครูกำหนด</p>
+    <code class="codebox" id="codeText"></code>
+    <p><button class="small" id="btnCopy">คัดลอกรหัส</button> <span class="note" id="copyMsg"></span></p>
+  </section>
+</div>
+
+<!-- ครู -->
+<div id="teacherView" hidden>
+  <section class="card">
+    <div class="row">
+      <div><label for="tPrompt">โจทย์</label><select id="tPrompt"></select></div>
+      <div><label for="tRoom">ห้อง</label><select id="tRoom"><option value="">ทุกห้อง</option></select></div>
+      <div style="flex:0"><button id="tReload">โหลดข้อมูลใหม่</button></div>
+    </div>
+    <p class="note" id="tInfo"></p>
+  </section>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="wall" aria-selected="true">กระดานรวม</button>
+    <button role="tab" data-tab="code" aria-selected="false">จัดกลุ่มแนวคิด</button>
+    <button role="tab" data-tab="score" aria-selected="false">คะแนน</button>
+    <button role="tab" data-tab="import" aria-selected="false">นำเข้ารหัสส่งงาน</button>
+  </div>
+  <section class="card" data-panel="wall">
+    <h2>แนวคิดของทั้งห้อง (ไม่แสดงชื่อ)</h2>
+    <div class="wall" id="wall"></div>
+  </section>
+  <section class="card" data-panel="code" hidden>
+    <h2>จัดกลุ่มแนวคิด</h2>
+    <p class="note">พิมพ์ชื่อกลุ่มให้แนวคิดที่ใช้หลักการเดียวกัน เช่น "ลดอุณหภูมิ" "ลดจำนวนโมล" แนวคิดที่ไม่ตอบโจทย์ให้พิมพ์ว่า <b>ไม่เกี่ยวข้อง</b> ระบบบันทึกทันทีที่ออกจากช่อง</p>
+    <div class="tw"><table><thead><tr><th>แนวคิด</th><th>กลุ่มแนวคิด</th><th>ห้อง/เลขที่</th></tr></thead><tbody id="codeBody"></tbody></table></div>
+    <datalist id="catList"></datalist>
+  </section>
+  <section class="card" data-panel="score" hidden>
+    <h2>คะแนนรายคน</h2>
+    <p class="note">คล่องแคล่ว = จำนวนแนวคิดที่ไม่ซ้ำ · ยืดหยุ่น = จำนวนกลุ่มแนวคิด · ริเริ่ม = กลุ่มที่มีผู้เสนอน้อยกว่าร้อยละ 5 ของผู้ตอบได้ 2 คะแนน ร้อยละ 5–10 ได้ 1 คะแนน (หลักเดียวกับ Hu และ Adey, 2002)</p>
+    <p><button class="small" id="btnCsv">ดาวน์โหลด CSV</button> <button class="small ghost" id="btnCsvIdeas">ดาวน์โหลดแนวคิดทั้งหมด</button></p>
+    <div class="tw"><table><thead><tr><th>ห้อง</th><th>เลขที่</th><th class="num">คล่องแคล่ว</th><th class="num">ยืดหยุ่น</th><th class="num">ริเริ่ม</th><th class="num">ยังไม่จัดกลุ่ม</th></tr></thead><tbody id="scoreBody"></tbody></table></div>
+    <h2 style="margin-top:16px">ความถี่ของกลุ่มแนวคิด</h2>
+    <div class="tw"><table><thead><tr><th>กลุ่มแนวคิด</th><th class="num">จำนวนคน</th><th class="num">ร้อยละ</th><th class="num">คะแนนริเริ่ม</th></tr></thead><tbody id="catBody"></tbody></table></div>
+  </section>
+  <section class="card" data-panel="import" hidden>
+    <h2>นำเข้ารหัสส่งงาน</h2>
+    <p class="note">ใช้เมื่อนักเรียนไม่ได้ล็อกอิน วางรหัสที่ขึ้นต้นด้วย PKR1. ได้ครั้งละหลายรหัส คั่นด้วยการขึ้นบรรทัดใหม่ ข้อมูลเก็บในเครื่องนี้เท่านั้น</p>
+    <textarea id="impText" rows="5"></textarea>
+    <p><button class="small" id="impBtn">นำเข้า</button> <button class="small ghost" id="impClear">ล้างข้อมูลที่นำเข้า</button> <span class="note" id="impMsg"></span></p>
+  </section>
+</div>
+</main>
+
+<script src="pk-research.js"></script>
+<script>
+(function(){
+'use strict';
+/* ───── โจทย์: แก้ไขหรือเพิ่มได้ที่นี่ · id ห้ามซ้ำและห้ามเปลี่ยนหลังเริ่มเก็บข้อมูล ───── */
+var PROMPTS = [
+  {id:'c1-ask',   cyc:1, kind:'คำถาม',  text:'ถุงขนมที่ปิดสนิทพองขึ้นเมื่อนำขึ้นดอย และลมยางรถแข็งขึ้นเมื่อวิ่งทางไกลกลางแดด นักเรียนอยากรู้อะไรจากสองเหตุการณ์นี้ ตั้งคำถามให้ได้มากที่สุด'},
+  {id:'c1-tire',  cyc:1, kind:'แนวคิด', text:'ทำอย่างไรไม่ให้ยางรถเสียหายหรือระเบิดในวันที่อากาศร้อนจัด เสนอวิธีให้ได้มากที่สุด'},
+  {id:'c1-chips', cyc:1, kind:'แนวคิด', text:'ต้องส่งขนมถุงขึ้นไปขายบนดอยสูงโดยไม่ให้ถุงแตก ทำได้อย่างไรบ้าง'},
+  {id:'c2-ask',   cyc:2, kind:'คำถาม',  text:'ถุงลมนิรภัยพองเต็มในเวลาไม่ถึงหนึ่งวินาที นักเรียนอยากรู้อะไรเกี่ยวกับถุงลมนิรภัย ตั้งคำถามให้ได้มากที่สุด'},
+  {id:'c2-airbag',cyc:2, kind:'แนวคิด', text:'มีวิธีใดบ้างที่ทำให้เกิดแก๊สปริมาณมากได้ในเวลาสั้นมาก เพื่อใช้กับถุงลมนิรภัย'},
+  {id:'c2-balloon',cyc:2,kind:'แนวคิด', text:'ทำอย่างไรให้บอลลูนลอยได้สูงขึ้นหรือลอยได้นานขึ้น'},
+  {id:'c3-leak',  cyc:3, kind:'แนวคิด', text:'ถ้าแก๊สหุงต้มรั่วในครัวที่บ้านหรือโรงอาหาร จะลดอันตรายได้ด้วยวิธีใดบ้าง'},
+  {id:'c3-exhaust',cyc:3,kind:'แนวคิด', text:'จะลดแก๊สพิษจากท่อไอเสียรถในชุมชนของเราได้อย่างไรบ้าง'},
+  /* ชุดไฟฟ้าเคมี (แผนที่ 13–15) */
+  {id:'e1-ask',    unit:'ไฟฟ้าเคมี', cyc:1, kind:'คำถาม',  text:'ไฟดับทั้งหมู่บ้าน ถ่านไฟฉายหมด แต่มีคนบอกว่ามะนาวกับตะปูทำให้หลอดแอลอีดีติดได้ นักเรียนอยากรู้อะไรจากเรื่องนี้ ตั้งคำถามให้ได้มากที่สุด'},
+  {id:'e1-battery',unit:'ไฟฟ้าเคมี', cyc:1, kind:'แนวคิด', text:'ทำแบตเตอรี่จากของในบ้านให้หลอดแอลอีดีสว่างขึ้นหรือติดนานขึ้นได้ด้วยวิธีใดบ้าง'},
+  {id:'e2-plating',unit:'ไฟฟ้าเคมี', cyc:2, kind:'แนวคิด', text:'กุญแจที่ชุบโลหะแล้วผิวไม่เรียบและลอกง่าย จะทำให้ผิวที่ชุบเรียบและติดทนขึ้นได้ด้วยวิธีใดบ้าง'},
+  {id:'e3-ask',    unit:'ไฟฟ้าเคมี', cyc:3, kind:'คำถาม',  text:'รั้วเหล็กของโรงเรียนขึ้นสนิมเร็วในหน้าฝน แต่บางจุดไม่เป็นสนิมเลย นักเรียนอยากรู้อะไร ตั้งคำถามให้ได้มากที่สุด'},
+  {id:'e3-rust',   unit:'ไฟฟ้าเคมี', cyc:3, kind:'แนวคิด', text:'จะป้องกันรั้วเหล็กและเครื่องมือเกษตรไม่ให้เป็นสนิมได้ด้วยวิธีใดบ้าง'}
+];
+var LIMIT_SEC = 300;   /* เวลาคิดต่อโจทย์ (วินาที) */
+
+var $ = function(id){ return document.getElementById(id); };
+var R = window.PKR, teacherMode = false, tick = null, classData = [];
+
+function promptById(id){ return PROMPTS.filter(function(p){return p.id===id;})[0] || PROMPTS[0]; }
+function fillPrompts(sel){
+  sel.innerHTML = '';
+  PROMPTS.forEach(function(p){ var o=document.createElement('option'); o.value=p.id; o.textContent=(p.unit||'แก๊ส')+' · วงจร '+p.cyc+' · '+p.kind+' · '+p.text.slice(0,38)+'…'; sel.appendChild(o); });
+}
+function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+
+/* ───────── นักเรียน ───────── */
+function curPid(){ return $('selPrompt').value; }
+function slot(){ R.data.ideas = R.data.ideas || {}; var pid=curPid(); if(!R.data.ideas[pid]) R.data.ideas[pid]={start:0,items:[]}; return R.data.ideas[pid]; }
+function remaining(){ var s=slot(); if(!s.start) return LIMIT_SEC; return Math.max(0, LIMIT_SEC - Math.floor((Date.now()-s.start)/1000)); }
+function fmt(sec){ return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
+
+function renderStudent(){
+  var p = promptById(curPid()), s = slot(), rem = remaining();
+  $('promptText').textContent = p.text;
+  $('timer').textContent = fmt(rem);
+  $('timer').classList.toggle('end', rem===0);
+  $('startBox').hidden = !!s.start;
+  $('inputBox').hidden = !(s.start && rem>0);
+  $('endMsg').hidden = !(s.start && rem===0);
+  var ol = $('ideaList'); ol.innerHTML='';
+  s.items.forEach(function(it,idx){
+    var li=document.createElement('li'); li.textContent=it.t;
+    if(rem>0){ var b=document.createElement('button'); b.className='ghost small'; b.textContent='ลบ'; b.setAttribute('aria-label','ลบแนวคิด: '+it.t);
+      b.onclick=function(){ s.items.splice(idx,1); persist(); renderStudent(); }; li.appendChild(b); }
+    ol.appendChild(li);
+  });
+  $('codeBox').hidden = R.cloud();
+  if(!R.cloud()) $('codeText').textContent = R.exportCode();
+  clearInterval(tick);
+  if(s.start && rem>0) tick=setInterval(function(){ var r=remaining(); $('timer').textContent=fmt(r); if(r===0){ clearInterval(tick); renderStudent(); } },500);
+}
+function persist(){
+  R.data.profile = {room:$('pfRoom').value.trim(), no:$('pfNo').value.trim()};
+  $('saveState').textContent='กำลังบันทึก…';
+  R.save().then(function(ok){
+    $('saveState').textContent = ok ? (R.cloud()?'บันทึกขึ้นระบบแล้ว':'บันทึกในเครื่องนี้แล้ว') : 'บันทึกขึ้นระบบไม่สำเร็จ ข้อมูลยังอยู่ในเครื่องนี้ ลองใหม่เมื่ออินเทอร์เน็ตกลับมา';
+    if(!R.cloud()) $('codeText').textContent = R.exportCode();
+  });
+}
+function addIdea(){
+  var v=$('ideaIn').value.replace(/\s+/g,' ').trim(); if(!v || remaining()===0) return;
+  var s=slot();
+  if(s.items.some(function(i){return R.norm(i.t)===R.norm(v);})){ $('saveState').textContent='แนวคิดนี้เขียนไว้แล้ว'; $('ideaIn').select(); return; }
+  s.items.push({t:v, ts:Date.now()}); $('ideaIn').value=''; persist(); renderStudent(); $('ideaIn').focus();
+}
+function initStudent(){
+  fillPrompts($('selPrompt'));
+  var qp=new URLSearchParams(location.search).get('p'); if(qp && promptById(qp).id===qp) $('selPrompt').value=qp;
+  var pf=R.data.profile||{}; $('pfRoom').value=pf.room||''; $('pfNo').value=pf.no||'';
+  $('selPrompt').onchange=renderStudent;
+  $('pfRoom').onchange=$('pfNo').onchange=persist;
+  $('btnStart').onclick=function(){
+    if(!$('pfRoom').value.trim()||!$('pfNo').value.trim()){ $('saveState').textContent='กรอกห้องและเลขที่ก่อนเริ่ม'; $('pfRoom').focus(); return; }
+    slot().start=Date.now(); persist(); renderStudent(); $('ideaIn').focus();
+  };
+  $('btnAdd').onclick=addIdea;
+  $('ideaIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addIdea(); } });
+  $('btnCopy').onclick=function(){ var t=$('codeText').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ $('copyMsg').textContent='คัดลอกแล้ว'; },function(){ $('copyMsg').textContent='คัดลอกอัตโนมัติไม่ได้ ให้เลือกข้อความแล้วคัดลอกเอง'; }); };
+  renderStudent();
+}
+
+/* ───────── ครู ───────── */
+function tPid(){ return $('tPrompt').value; }
+function coding(){ R.data.coding=R.data.coding||{}; var pid=tPid(); if(!R.data.coding[pid]) R.data.coding[pid]={}; return R.data.coding[pid]; }
+function studentsFor(pid){
+  var room=$('tRoom').value;
+  return classData.map(function(s){
+    var pf=(s.research.profile)||{}, sl=((s.research.ideas)||{})[pid];
+    return {id:s.id, room:pf.room||'', no:pf.no||'', ideas:(sl?sl.items:[]).map(function(i){ return {k:s.id+':'+pid+':'+i.ts, t:i.t}; })};
+  }).filter(function(s){ return s.ideas.length && (!room || s.room===room); });
+}
+function renderTeacher(){
+  var pid=tPid(), sts=studentsFor(pid), cod=coding();
+  var nIdeas=sts.reduce(function(a,s){return a+s.ideas.length;},0);
+  $('tInfo').textContent=promptById(pid).text+' — ผู้ตอบ '+sts.length+' คน แนวคิด '+nIdeas+' ข้อ'+(R.demo?' (ข้อมูลตัวอย่าง)':'');
+  /* กระดานรวม */
+  var wall=$('wall'); wall.innerHTML='';
+  if(!nIdeas) wall.innerHTML='<p class="note">ยังไม่มีแนวคิดสำหรับโจทย์นี้</p>';
+  sts.forEach(function(s){ s.ideas.forEach(function(i){ var d=document.createElement('div'); d.className='sticky'; d.innerHTML=esc(i.t)+(cod[i.k]?'<small>'+esc(cod[i.k])+'</small>':''); wall.appendChild(d); }); });
+  /* จัดกลุ่ม */
+  var cats={}; Object.keys(cod).forEach(function(k){ if(cod[k]) cats[cod[k]]=1; });
+  $('catList').innerHTML=Object.keys(cats).sort().map(function(c){return '<option value="'+esc(c)+'">';}).join('')+'<option value="ไม่เกี่ยวข้อง">';
+  var tb=$('codeBody'); tb.innerHTML='';
+  sts.forEach(function(s){ s.ideas.forEach(function(i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+esc(i.t)+'</td><td></td><td>'+esc(s.room)+' / '+esc(s.no)+'</td>';
+    var inp=document.createElement('input'); inp.type='text'; inp.setAttribute('list','catList'); inp.value=cod[i.k]||''; inp.setAttribute('aria-label','กลุ่มแนวคิดของ: '+i.t);
+    inp.onchange=function(){ var v=inp.value.replace(/\s+/g,' ').trim(); cod[i.k]=v;  /* เก็บค่าว่างแทนการลบ เพราะการบันทึกแบบ merge ไม่ลบคีย์ที่หายไป */ R.save(); renderScores(); };
+    tr.children[1].appendChild(inp); tb.appendChild(tr);
+  }); });
+  renderScores();
+}
+function renderScores(){
+  var pid=tPid(), sts=studentsFor(pid), res=R.scoreIdeas(sts, coding()), byId={};
+  sts.forEach(function(s){ byId[s.id]=s; });
+  res.per.sort(function(a,b){ var x=byId[a.id], y=byId[b.id]; return x.room.localeCompare(y.room,'th',{numeric:true}) || (parseInt(x.no)||0)-(parseInt(y.no)||0); });
+  $('scoreBody').innerHTML=res.per.map(function(p){ var s=byId[p.id];
+    return '<tr><td>'+esc(s.room)+'</td><td>'+esc(s.no)+'</td><td class="num">'+p.flu+'</td><td class="num">'+p.fle+'</td><td class="num">'+p.ori+'</td><td class="num">'+p.uncoded+'</td></tr>'; }).join('') || '<tr><td colspan="6" class="note">ยังไม่มีข้อมูล</td></tr>';
+  $('catBody').innerHTML=Object.keys(res.catStudents).sort(function(a,b){return res.catStudents[b]-res.catStudents[a];}).map(function(c){ var p=res.catPct[c];
+    return '<tr><td>'+esc(c)+'</td><td class="num">'+res.catStudents[c]+'</td><td class="num">'+p.toFixed(1)+'</td><td class="num">'+(p<5?2:(p<=10?1:0))+'</td></tr>'; }).join('') || '<tr><td colspan="4" class="note">ยังไม่ได้จัดกลุ่ม</td></tr>';
+  window.__lastScore={res:res,byId:byId,sts:sts};
+}
+async function loadClass(){
+  $('tInfo').textContent='กำลังโหลด…';
+  try{ classData=await R.listAll(); }catch(e){ classData=[]; $('tInfo').textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e); return; }
+  var rooms={}; classData.forEach(function(s){ var r=(s.research.profile||{}).room; if(r) rooms[r]=1; });
+  var cur=$('tRoom').value;
+  $('tRoom').innerHTML='<option value="">ทุกห้อง</option>'+Object.keys(rooms).sort().map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
+  $('tRoom').value=rooms[cur]?cur:'';
+  renderTeacher();
+}
+function initTeacher(){
+  fillPrompts($('tPrompt'));
+  var qp=new URLSearchParams(location.search).get('p'); if(qp && promptById(qp).id===qp) $('tPrompt').value=qp; else if(R.demo) $('tPrompt').value='c1-tire';
+  $('tPrompt').onchange=$('tRoom').onchange=renderTeacher;
+  $('tReload').onclick=loadClass;
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.onclick=function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.setAttribute('aria-selected', x===b?'true':'false'); });
+    document.querySelectorAll('[data-panel]').forEach(function(p){ p.hidden = p.getAttribute('data-panel')!==b.getAttribute('data-tab'); });
+  }; });
+  $('btnCsv').onclick=function(){ var L=window.__lastScore, rows=[['prompt','room','no','fluency','flexibility','originality','uncoded','N_respondents']];
+    L.res.per.forEach(function(p){ var s=L.byId[p.id]; rows.push([tPid(),s.room,s.no,p.flu,p.fle,p.ori,p.uncoded,L.res.N]); });
+    R.download('ideaboard_scores_'+tPid()+'.csv', R.csv(rows)); };
+  $('btnCsvIdeas').onclick=function(){ var cod=coding(), rows=[['prompt','room','no','idea','category']];
+    studentsFor(tPid()).forEach(function(s){ s.ideas.forEach(function(i){ rows.push([tPid(),s.room,s.no,i.t,cod[i.k]||'']); }); });
+    R.download('ideaboard_ideas_'+tPid()+'.csv', R.csv(rows)); };
+  $('impBtn').onclick=function(){ var r=R.importCodes($('impText').value); $('impMsg').textContent='นำเข้า '+r.added+' รหัส'+(r.bad?' · อ่านไม่ได้ '+r.bad+' รหัส':'')+' · รวมในเครื่อง '+r.total+' คน'; $('impText').value=''; loadClass(); };
+  $('impClear').onclick=function(){ if(confirm('ล้างข้อมูลที่นำเข้าในเครื่องนี้ทั้งหมด?')){ R.clearImported(); $('impMsg').textContent='ล้างแล้ว'; loadClass(); } };
+  loadClass();
+}
+
+/* ข้อมูลตัวอย่างสำหรับลองใช้หน้าครู: เปิดด้วย ?demo=1 */
+R.demoClass=function(){
+  var bank=[['เติมลมตามค่าที่ผู้ผลิตกำหนด ไม่เติมเกิน','ลดจำนวนโมล'],['วัดลมยางตอนเช้าก่อนออกรถ','ตรวจวัด'],['จอดพักให้ยางเย็นระหว่างทาง','ลดอุณหภูมิ'],['จอดรถในที่ร่ม','ลดอุณหภูมิ'],['ลดความเร็วเมื่อถนนร้อน','ลดอุณหภูมิ'],['เติมไนโตรเจนแทนลมธรรมดา','เปลี่ยนชนิดแก๊ส'],['เปลี่ยนยางที่เก่าหรือแตกลาย','ความแข็งแรงของยาง'],['ไม่บรรทุกของหนักเกิน','ลดแรงกดและความร้อน'],['ติดเซนเซอร์วัดความดันและอุณหภูมิยางแจ้งเตือนในรถ','ตรวจวัด'],['ทำล้อที่มีครีบระบายความร้อน','ออกแบบยางใหม่'],['ใช้ยางสีอ่อนสะท้อนความร้อน','ออกแบบยางใหม่'],['ราดน้ำที่ยางก่อนเดินทาง',''],['ขับเร็ว ๆ ให้ถึงไว','ไม่เกี่ยวข้อง']];
+  var out=[], seed=7; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  for(var n=1;n<=24;n++){ var k=2+Math.floor(rnd()*4), items=[], used={};
+    for(var j=0;j<k;j++){ var ix=Math.floor(rnd()*rnd()*bank.length); if(used[ix]) continue; used[ix]=1; items.push({t:bank[ix][0],ts:1000+ix}); }
+    out.push({id:'D'+n,name:'',research:{profile:{room:n<=12?'5/1':'5/2',no:String(n<=12?n:n-12)},ideas:{'c1-tire':{start:1,items:items}}}}); }
+  R.data.coding=R.data.coding||{}; var cod=R.data.coding['c1-tire']=R.data.coding['c1-tire']||{};
+  out.forEach(function(s){ s.research.ideas['c1-tire'].items.forEach(function(i){ var c=bank[i.ts-1000][1]; if(c && !cod[s.id+':c1-tire:'+i.ts]) cod[s.id+':c1-tire:'+i.ts]=c; }); });
+  return out;
+};
+
+/* ───────── เริ่มต้น ───────── */
+function show(){
+  teacherMode = R.isTeacher || R.forceTeacher || R.demo;
+  var needLogin = R.mode==='cloud' && !R.user && !sessionStorage.getItem('pk_skip_login') && !R.forceTeacher;
+  $('loginBox').hidden=!needLogin;
+  $('studentView').hidden = needLogin || teacherMode;
+  $('teacherView').hidden = needLogin || !teacherMode;
+  $('who').textContent = R.demo ? 'โหมดตัวอย่าง' : (R.cloud() ? (R.user.displayName||R.user.email)+(R.isTeacher?' (ครู)':'') : 'ไม่ได้ล็อกอิน · เก็บข้อมูลในเครื่องนี้');
+  var bm=$('btnMode'); bm.hidden=!(R.isTeacher); bm.textContent='ดูหน้านักเรียน';
+  bm.onclick=function(){ var st=$('studentView').hidden; $('studentView').hidden=!st; $('teacherView').hidden=st; bm.textContent=st?'กลับหน้าครู':'ดูหน้านักเรียน'; if(st) initStudent(); };
+  if(needLogin) return;
+  if(teacherMode) initTeacher(); else initStudent();
+}
+$('lgBtn').onclick=function(){ $('lgMsg').textContent='กำลังเข้าสู่ระบบ…';
+  R.login($('lgEmail').value.trim(), $('lgPass').value).then(function(){ return R.load(); }).then(show, function(){ $('lgMsg').textContent='เข้าสู่ระบบไม่สำเร็จ ตรวจอีเมลและรหัสผ่านอีกครั้ง'; }); };
+$('lgSkip').onclick=function(){ sessionStorage.setItem('pk_skip_login','1'); show(); };
+R.init().then(show);
+})();
+</script>
+</body>
+</html>

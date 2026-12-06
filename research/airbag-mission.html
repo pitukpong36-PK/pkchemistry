@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>/* ใช้ธีมเดียวกับเว็บหลัก */try{var _t=localStorage.getItem('pk_theme');if(_t)document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<title>ภารกิจถุงลมนิรภัย · PKchemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0EA5A0;--teal-d:#0C8580;--teal-l:#E0F7F6;--text:#1E293B;--mut:#64748B;--line:#E2E8F0;--bg:#F6F8FA;--card:#fff;--ok:#15803D;--low:#B45309;--high:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun','Prompt',system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--bg)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-family:'Prompt',sans-serif;font-size:19px;font-weight:600;margin:0;flex:1;min-width:180px}
+header .who{font-size:14px;color:var(--mut)}
+main{max-width:1020px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-family:'Prompt',sans-serif;font-size:17px;font-weight:600;margin:0 0 10px}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:3px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=email],input[type=password],select,textarea{width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--teal-d);background:var(--teal);color:#fff;border-radius:8px;padding:9px 16px;font-family:'Prompt',sans-serif;font-weight:500}
+button.ghost{background:#fff;color:var(--teal-d)}
+button.small{padding:4px 10px;font-size:14px}
+button{white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1;min-width:130px}
+.note{font-size:14px;color:var(--mut)}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.levels button{background:#fff;color:var(--text);border-color:#CBD5E1;text-align:left}
+.levels button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+.levels button .done{font-size:13px;margin-left:6px}
+.brief{font-family:'Prompt',sans-serif;font-size:18px;font-weight:500;background:var(--teal-l);border-radius:10px;padding:12px 16px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.src{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:block;cursor:pointer}
+.src input{margin-right:8px}
+.src.sel{border-color:var(--teal-d);background:var(--teal-l)}
+.src b{font-family:'Prompt',sans-serif;font-weight:500}
+.src .eq{font-family:ui-monospace,Menlo,monospace;font-size:14px;display:block;margin:2px 0}
+.src small{color:var(--mut);display:block;font-size:13.5px}
+svg{width:100%;height:auto;display:block}
+.res{border-radius:10px;padding:10px 14px;margin-top:8px;font-size:16px;border:1px solid var(--line)}
+.res.ok{background:#DCFCE7;border-color:#86EFAC;color:var(--ok)}
+.res.low{background:#FEF3C7;border-color:#FDE68A;color:var(--low)}
+.res.high{background:#FEE2E2;border-color:#FCA5A5;color:var(--high)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:'Prompt',sans-serif;font-weight:500;background:#F1F5F9}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code.codebox{display:block;word-break:break-all;background:#F1F5F9;border-radius:8px;padding:10px;font-size:12px;max-height:120px;overflow:auto}
+details{margin-top:8px} summary{cursor:pointer;color:var(--teal-d);font-family:'Prompt',sans-serif}
+[hidden]{display:none!important}
+.pk-home{font-family:'Prompt',sans-serif;font-size:14px;color:var(--teal-d,#0C8580);text-decoration:none;border:1px solid var(--line,#CBD5E1);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.pk-home:hover{background:var(--teal-l,#E0F7F6)}
+html[data-theme="dark"]{color-scheme:dark;--teal-d:#5EEAD4;--teal-l:#134E4A;--text:#E2E8F0;--mut:#94A3B8;--line:#334155;--bg:#0F172A;--card:#1E293B;--warn:#FCD34D;--bad:#FCA5A5;--ok:#86EFAC;--low:#FCD34D;--high:#FCA5A5}
+html[data-theme="dark"] input[type=text],html[data-theme="dark"] input[type=number],html[data-theme="dark"] input[type=email],html[data-theme="dark"] input[type=password],html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0F172A;border-color:#475569}
+html[data-theme="dark"] button{border-color:#0EA5A0}
+html[data-theme="dark"] button.ghost,html[data-theme="dark"] .tabs button,html[data-theme="dark"] .levels button{background:transparent;color:var(--text);border-color:#475569}
+html[data-theme="dark"] button.ghost{color:var(--teal-d)}
+html[data-theme="dark"] .tabs button[aria-selected=true],html[data-theme="dark"] .levels button[aria-pressed=true]{background:#0EA5A0;color:#fff;border-color:#0EA5A0}
+html[data-theme="dark"] th{background:#0F172A}
+html[data-theme="dark"] code.codebox{background:#0F172A}
+html[data-theme="dark"] .msg{background:#422006}
+html[data-theme="dark"] .sticky{background:#422006;border-color:#92400E;color:#FEF3C7}
+html[data-theme="dark"] .res.ok{background:#14532D;border-color:#166534}
+html[data-theme="dark"] .res.low{background:#422006;border-color:#92400E}
+html[data-theme="dark"] .res.high{background:#450A0A;border-color:#7F1D1D}
+html[data-theme="dark"] .card svg>rect:first-of-type{fill:#0F172A}
+</style>
+</head>
+<body>
+<header>
+  <a class="pk-home" href="../index.html">← PKchemistry</a>
+  <h1>ภารกิจถุงลมนิรภัย</h1>
+  <span class="who" id="who"></span>
+  <button class="ghost small" id="btnMode" hidden></button>
+</header>
+<main>
+
+<section class="card" id="loginBox" hidden>
+  <h2>เข้าสู่ระบบด้วยบัญชี PKchemistry</h2>
+  <div class="row">
+    <div><label for="lgEmail">อีเมล</label><input type="email" id="lgEmail" autocomplete="username"></div>
+    <div><label for="lgPass">รหัสผ่าน</label><input type="password" id="lgPass" autocomplete="current-password"></div>
+    <div style="flex:0"><button id="lgBtn">เข้าสู่ระบบ</button></div>
+  </div>
+  <p class="note" id="lgMsg">ถ้ายังไม่มีบัญชี ให้สมัครที่หน้าเว็บหลักก่อน หรือกด "ใช้โดยไม่ล็อกอิน" แล้วส่งงานด้วยรหัสส่งงาน</p>
+  <button class="ghost small" id="lgSkip">ใช้โดยไม่ล็อกอิน</button>
+</section>
+
+<div id="studentView" hidden>
+  <section class="card">
+    <div class="row">
+      <div><label for="pfRoom">ห้อง (เช่น 5/1)</label><input type="text" id="pfRoom" maxlength="6"></div>
+      <div><label for="pfNo">เลขที่ หรือ กลุ่มที่</label><input type="text" id="pfNo" maxlength="4"></div>
+    </div>
+  </section>
+
+  <div class="levels" id="levels"></div>
+
+  <section class="card">
+    <div class="brief" id="brief"></div>
+    <details>
+      <summary>ข้อตกลงของแบบจำลอง</summary>
+      <p class="note">แก๊สในถุงลมประพฤติแบบแก๊สอุดมคติ ความดันในถุงขณะพองเต็มเท่ากับ 1.10 atm อุณหภูมิของแก๊สเท่ากับอุณหภูมิอากาศ และปฏิกิริยาเกิดสมบูรณ์ ใช้ R = 0.08206 L·atm/(mol·K) ราคาสารเป็นค่าสมมติในเกม ไม่ใช่ราคาจริง ถุงลมจริงซับซ้อนกว่านี้มาก</p>
+    </details>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. เลือกแหล่งแก๊ส</h2>
+      <div id="srcList"></div>
+      <h2 style="margin-top:12px">2. กำหนดมวล</h2>
+      <div class="row">
+        <div><label for="mass">มวลของสาร (กรัม)</label><input type="number" id="mass" min="0" max="5000" step="0.1" inputmode="decimal"></div>
+        <div style="flex:0"><button id="btnTest">ทดสอบการชน</button></div>
+      </div>
+      <p class="note" id="costLine"></p>
+    </section>
+
+    <section class="card">
+      <h2>ผลการทดสอบ</h2>
+      <svg viewBox="0 0 320 200" role="img" aria-labelledby="svgT">
+        <title id="svgT">ภาพถุงลมนิรภัยพองออกจากพวงมาลัย</title>
+        <rect x="0" y="0" width="320" height="200" fill="#F1F5F9" rx="10"/>
+        <rect x="20" y="60" width="26" height="90" rx="8" fill="#475569"/>
+        <ellipse id="target" cx="141" cy="105" rx="95" ry="62" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+        <ellipse id="bag" cx="46" cy="105" rx="0" ry="0" fill="#0EA5A0" fill-opacity=".55" stroke="#0C8580" stroke-width="2"/>
+        <circle cx="262" cy="92" r="26" fill="#CBD5E1"/><rect x="238" y="118" width="48" height="62" rx="12" fill="#CBD5E1"/>
+        <text x="312" y="20" text-anchor="end" font-size="12" fill="#64748B" font-family="Prompt,sans-serif">เส้นประ = ขนาดเป้าหมาย</text>
+      </svg>
+      <div id="results"><p class="note">ยังไม่ได้ทดสอบ</p></div>
+    </section>
+  </div>
+
+  <section class="card" id="designBox" hidden>
+    <h2>ส่งแบบที่ออกแบบ (ด่าน 4)</h2>
+    <p class="note">ทดสอบให้ผ่านด้วยแหล่งแก๊ส 2 ชนิดที่ต่างกันก่อน ระบบจะจำแบบที่ผ่านล่าสุดของแต่ละชนิดไว้ให้</p>
+    <div class="tw"><table><thead><tr><th>แบบที่ผ่านแล้ว</th><th class="num">มวล (g)</th><th class="num">ต้นทุน</th></tr></thead><tbody id="passBody"></tbody></table></div>
+    <div class="row" style="margin-top:10px">
+      <div><label for="dPick">แบบที่กลุ่มเลือกว่าเหมาะกับรถจริงมากกว่า</label><select id="dPick"></select></div>
+    </div>
+    <label for="dClaim" style="margin-top:8px">ข้อกล่าวอ้าง: แบบนี้ดีกว่าเพราะอะไร</label><textarea id="dClaim" rows="2" maxlength="400"></textarea>
+    <label for="dEvid" style="margin-top:8px">หลักฐาน: ตัวเลขหรือผลการทดสอบที่สนับสนุน</label><textarea id="dEvid" rows="2" maxlength="400"></textarea>
+    <label for="dReason" style="margin-top:8px">เหตุผล: หลักการเรื่องแก๊สที่เชื่อมหลักฐานกับข้อกล่าวอ้าง</label><textarea id="dReason" rows="2" maxlength="400"></textarea>
+    <p style="margin-top:10px"><button id="btnSubmit">ส่งแบบ</button> <span class="note" id="subMsg"></span></p>
+  </section>
+
+  <section class="card">
+    <h2>บันทึกการทดสอบของฉัน</h2>
+    <div class="tw"><table><thead><tr><th>ด่าน</th><th>แหล่งแก๊ส</th><th class="num">มวล (g)</th><th>ผล</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    <p class="note" id="saveState"></p>
+  </section>
+
+  <section class="card" id="codeBox" hidden>
+    <h2>ส่งงานด้วยรหัส</h2>
+    <p class="note">เครื่องนี้ไม่ได้ล็อกอิน คัดลอกรหัสด้านล่างส่งให้ครูตามช่องทางที่ครูกำหนด</p>
+    <code class="codebox" id="codeText"></code>
+    <p><button class="small" id="btnCopy">คัดลอกรหัส</button> <span class="note" id="copyMsg"></span></p>
+  </section>
+</div>
+
+<div id="teacherView" hidden>
+  <section class="card">
+    <div class="row">
+      <div><label for="tRoom">ห้อง</label><select id="tRoom"><option value="">ทุกห้อง</option></select></div>
+      <div style="flex:0"><button id="tReload">โหลดข้อมูลใหม่</button></div>
+      <div style="flex:0"><button class="ghost" id="tCsv">ดาวน์โหลด CSV</button></div>
+    </div>
+    <p class="note" id="tInfo"></p>
+  </section>
+  <section class="card">
+    <h2>สรุปรายคนหรือรายกลุ่ม</h2>
+    <div class="tw"><table><thead><tr><th>ห้อง</th><th>เลขที่/กลุ่ม</th><th class="num">ครั้งที่ลอง</th><th class="num">ชนิดแหล่งแก๊สที่ลอง</th><th>ด่านที่ผ่าน</th><th>แบบที่เลือก</th></tr></thead><tbody id="tBody"></tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>ข้อโต้แย้งที่ส่ง (ด่าน 4)</h2>
+    <div id="tDesigns"></div>
+  </section>
+  <section class="card">
+    <h2>นำเข้ารหัสส่งงาน</h2>
+    <p class="note">ใช้เมื่อนักเรียนไม่ได้ล็อกอิน วางรหัสที่ขึ้นต้นด้วย PKR1. ได้ครั้งละหลายรหัส ข้อมูลเก็บในเครื่องนี้เท่านั้น</p>
+    <textarea id="impText" rows="4"></textarea>
+    <p><button class="small" id="impBtn">นำเข้า</button> <span class="note" id="impMsg"></span></p>
+  </section>
+</div>
+</main>
+
+<script src="pk-research.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var R=window.PKR, S=R.SOURCES, level=1, src='nan3', classData=[];
+function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+function ab(){ R.data.airbag=R.data.airbag||{}; var a=R.data.airbag; a.attempts=a.attempts||[]; a.passed=a.passed||{}; a.cleared=a.cleared||[]; return a; }
+function L(){ return R.LEVELS.filter(function(l){return l.id===level;})[0]; }
+function shortName(k){ return S[k].name.split(' ')[0]+' '+(k==='ar'?'Ar':S[k].name.split(' ')[1]); }
+var STATE_TXT={ok:'พองพอดี',low:'พองไม่เต็ม ป้องกันผู้โดยสารไม่ได้',high:'ความดันเกิน ถุงลมฉีกขาด'};
+
+function renderLevels(){
+  var a=ab(), box=$('levels'); box.innerHTML='';
+  R.LEVELS.forEach(function(l){ var b=document.createElement('button'); b.setAttribute('aria-pressed', l.id===level?'true':'false');
+    b.innerHTML='ด่าน '+l.id+' · '+esc(l.title)+(a.cleared.indexOf(l.id)>=0?'<span class="done">✓ ผ่านแล้ว</span>':'');
+    b.onclick=function(){ level=l.id; renderAll(); }; box.appendChild(b); });
+}
+function renderSources(){
+  var box=$('srcList'); box.innerHTML='';
+  Object.keys(S).forEach(function(k){ var s=S[k], lab=document.createElement('label'); lab.className='src'+(k===src?' sel':'');
+    lab.innerHTML='<input type="radio" name="src" value="'+k+'"'+(k===src?' checked':'')+'><b>'+esc(s.name)+'</b><span class="eq">'+esc(s.eq)+'</span>'+
+      '<small>มวลต่อโมล '+s.M+' g/mol · การเกิดแก๊ส: '+esc(s.speed)+' · ราคาในเกม '+s.cost+' เหรียญต่อกรัม</small><small>'+esc(s.note)+'</small>';
+    lab.querySelector('input').onchange=function(){ src=k; renderSources(); costLine(); };
+    box.appendChild(lab); });
+}
+function costLine(){ var m=parseFloat($('mass').value), l=L();
+  $('costLine').textContent=(m>0?'ต้นทุนสาร '+(m*S[src].cost).toFixed(0)+' เหรียญ':'')+(l.budget?(m>0?' · ':'')+'งบของด่านนี้ '+l.budget+' เหรียญ':''); }
+function drawBag(ratio,state){
+  var r=Math.max(0,Math.min(ratio,1.6)), k=Math.sqrt(r), bag=$('bag');
+  bag.setAttribute('rx',(95*k).toFixed(1)); bag.setAttribute('ry',(62*k).toFixed(1)); bag.setAttribute('cx',(46+95*k).toFixed(1));
+  bag.setAttribute('fill', state==='ok'?'#16A34A':(state==='high'?'#DC2626':'#D97706'));
+  bag.setAttribute('stroke-dasharray', state==='high'?'3 7':'none');
+}
+function renderResult(res){
+  var l=L(), box=$('results'); if(!res){ box.innerHTML='<p class="note">ยังไม่ได้ทดสอบ</p>'; drawBag(0,'low'); return; }
+  var html=res.runs.map(function(x){ return '<div class="res '+x.state+'">ที่ '+x.t+' °C ถุงลมมีปริมาตร <b>'+x.V.toFixed(1)+' L</b> จากเป้าหมาย '+l.V+' L ('+(x.ratio*100).toFixed(0)+'%) — '+STATE_TXT[x.state]+'</div>'; }).join('');
+  if(l.budget) html+='<div class="res '+(res.overBudget?'high':'ok')+'">ต้นทุน '+res.cost.toFixed(0)+' เหรียญ จากงบ '+l.budget+' เหรียญ — '+(res.overBudget?'เกินงบ':'อยู่ในงบ')+'</div>';
+  html+='<div class="res '+(res.ok?'ok':'low')+'"><b>'+(res.ok?'ผ่านด่านนี้':'ยังไม่ผ่าน ลองปรับแล้วทดสอบใหม่')+'</b></div>';
+  box.innerHTML=html;
+  var worst=res.runs.filter(function(x){return x.state!=='ok';})[0]||res.runs[res.runs.length-1]; drawBag(worst.ratio,worst.state);
+}
+function renderLog(){
+  var a=ab(); $('logBody').innerHTML=a.attempts.slice().reverse().slice(0,30).map(function(t){
+    return '<tr><td>'+t.lv+'</td><td>'+esc(shortName(t.src))+'</td><td class="num">'+t.m+'</td><td>'+(t.ok?'ผ่าน':'ไม่ผ่าน')+'</td></tr>'; }).join('') || '<tr><td colspan="4" class="note">ยังไม่มีการทดสอบ</td></tr>';
+}
+function renderDesign(){
+  var l=L(), a=ab(); $('designBox').hidden=!l.design; if(!l.design) return;
+  var keys=Object.keys(a.passed);
+  $('passBody').innerHTML=keys.map(function(k){ return '<tr><td>'+esc(S[k].name)+'</td><td class="num">'+a.passed[k]+'</td><td class="num">'+(a.passed[k]*S[k].cost).toFixed(0)+'</td></tr>'; }).join('') || '<tr><td colspan="3" class="note">ยังไม่มีแบบที่ผ่าน</td></tr>';
+  var cur=$('dPick').value; $('dPick').innerHTML=keys.map(function(k){ return '<option value="'+k+'">'+esc(S[k].name)+'</option>'; }).join(''); if(keys.indexOf(cur)>=0) $('dPick').value=cur;
+  var d=a.design||{}; if(!$('dClaim').value && d.claim){ $('dClaim').value=d.claim; $('dEvid').value=d.evid||''; $('dReason').value=d.reason||''; if(d.pick) $('dPick').value=d.pick; }
+  $('subMsg').textContent=d.ts?'ส่งล่าสุดแล้ว แก้ไขและส่งใหม่ได้':'';
+}
+function persist(){
+  R.data.profile={room:$('pfRoom').value.trim(), no:$('pfNo').value.trim()};
+  $('saveState').textContent='กำลังบันทึก…';
+  R.save().then(function(ok){ $('saveState').textContent=ok?(R.cloud()?'บันทึกขึ้นระบบแล้ว':'บันทึกในเครื่องนี้แล้ว'):'บันทึกขึ้นระบบไม่สำเร็จ ข้อมูลยังอยู่ในเครื่องนี้';
+    $('codeBox').hidden=R.cloud(); if(!R.cloud()) $('codeText').textContent=R.exportCode(); });
+}
+function runTest(){
+  var m=parseFloat($('mass').value);
+  if(!(m>0)){ $('costLine').textContent='ใส่มวลของสารเป็นตัวเลขที่มากกว่า 0'; $('mass').focus(); return; }
+  if(!$('pfRoom').value.trim()||!$('pfNo').value.trim()){ $('costLine').textContent='กรอกห้องและเลขที่หรือกลุ่มก่อนทดสอบ'; $('pfRoom').focus(); return; }
+  m=Math.round(m*10)/10;
+  var res=R.testBag(level,src,m), a=ab();
+  a.attempts.push({lv:level,src:src,m:m,ok:res.ok,ts:Date.now()});
+  if(a.attempts.length>300) a.attempts=a.attempts.slice(-300);
+  if(res.ok){ if(L().design) a.passed[src]=m; if(a.cleared.indexOf(level)<0 && (!L().design)) a.cleared.push(level); }
+  renderResult(res); renderLevels(); renderLog(); renderDesign(); persist();
+}
+function submitDesign(){
+  var a=ab(), keys=Object.keys(a.passed);
+  if(keys.length<2){ $('subMsg').textContent='ต้องมีแบบที่ผ่านอย่างน้อย 2 แบบจากแหล่งแก๊สต่างชนิดกัน'; return; }
+  if(!$('dClaim').value.trim()||!$('dEvid').value.trim()||!$('dReason').value.trim()){ $('subMsg').textContent='เขียนข้อกล่าวอ้าง หลักฐาน และเหตุผลให้ครบทั้งสามช่อง'; return; }
+  a.design={pick:$('dPick').value, options:JSON.parse(JSON.stringify(a.passed)), claim:$('dClaim').value.trim(), evid:$('dEvid').value.trim(), reason:$('dReason').value.trim(), ts:Date.now()};
+  if(a.cleared.indexOf(4)<0) a.cleared.push(4);
+  persist(); renderLevels(); $('subMsg').textContent='ส่งแบบแล้ว';
+}
+function renderAll(){ $('brief').textContent='ด่าน '+level+' · '+L().brief; renderLevels(); renderSources(); costLine(); renderResult(null); renderLog(); renderDesign(); }
+function initStudent(){
+  var pf=R.data.profile||{}; $('pfRoom').value=pf.room||''; $('pfNo').value=pf.no||'';
+  $('pfRoom').onchange=$('pfNo').onchange=persist;
+  $('mass').oninput=costLine; $('btnTest').onclick=runTest;
+  $('mass').addEventListener('keydown',function(e){ if(e.key==='Enter') runTest(); });
+  $('btnSubmit').onclick=submitDesign;
+  $('btnCopy').onclick=function(){ var t=$('codeText').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ $('copyMsg').textContent='คัดลอกแล้ว'; },function(){ $('copyMsg').textContent='คัดลอกอัตโนมัติไม่ได้ ให้เลือกข้อความแล้วคัดลอกเอง'; }); };
+  $('codeBox').hidden=R.cloud(); if(!R.cloud()) $('codeText').textContent=R.exportCode();
+  renderAll();
+}
+
+/* ───────── ครู ───────── */
+function rowsFor(){
+  var room=$('tRoom').value;
+  return classData.map(function(s){ var pf=s.research.profile||{}, a=s.research.airbag; if(!a) return null;
+    var at=a.attempts||[], kinds={}; at.forEach(function(t){kinds[t.src]=1;});
+    return {room:pf.room||'', no:pf.no||'', n:at.length, kinds:Object.keys(kinds).length, cleared:(a.cleared||[]).slice().sort(), design:a.design||null};
+  }).filter(function(r){ return r && (!room||r.room===room); })
+    .sort(function(x,y){ return x.room.localeCompare(y.room,'th',{numeric:true}) || (parseInt(x.no)||0)-(parseInt(y.no)||0); });
+}
+function renderTeacher(){
+  var rows=rowsFor();
+  $('tInfo').textContent='มีข้อมูล '+rows.length+' คนหรือกลุ่ม'+(R.demo?' (ข้อมูลตัวอย่าง)':'');
+  $('tBody').innerHTML=rows.map(function(r){ return '<tr><td>'+esc(r.room)+'</td><td>'+esc(r.no)+'</td><td class="num">'+r.n+'</td><td class="num">'+r.kinds+'</td><td>'+(r.cleared.join(', ')||'–')+'</td><td>'+(r.design?esc(shortName(r.design.pick)):'–')+'</td></tr>'; }).join('') || '<tr><td colspan="6" class="note">ยังไม่มีข้อมูล</td></tr>';
+  $('tDesigns').innerHTML=rows.filter(function(r){return r.design;}).map(function(r){ var d=r.design;
+    return '<div class="res"><b>'+esc(r.room)+' / '+esc(r.no)+'</b> เลือก '+esc(S[d.pick].name)+'<br><b>ข้อกล่าวอ้าง</b> '+esc(d.claim)+'<br><b>หลักฐาน</b> '+esc(d.evid)+'<br><b>เหตุผล</b> '+esc(d.reason)+'</div>'; }).join('') || '<p class="note">ยังไม่มีผู้ส่ง</p>';
+}
+async function loadClass(){
+  $('tInfo').textContent='กำลังโหลด…';
+  try{ classData=await R.listAll(); }catch(e){ classData=[]; $('tInfo').textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e); return; }
+  var rooms={}; classData.forEach(function(s){ var r=(s.research.profile||{}).room; if(r&&s.research.airbag) rooms[r]=1; });
+  $('tRoom').innerHTML='<option value="">ทุกห้อง</option>'+Object.keys(rooms).sort().map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
+  renderTeacher();
+}
+function initTeacher(){
+  $('tRoom').onchange=renderTeacher; $('tReload').onclick=loadClass;
+  $('tCsv').onclick=function(){ var out=[['room','no','attempts','source_kinds','levels_cleared','design_pick','design_options','claim','evidence','reasoning']];
+    rowsFor().forEach(function(r){ var d=r.design||{}; out.push([r.room,r.no,r.n,r.kinds,r.cleared.join(' '),d.pick||'',d.options?Object.keys(d.options).map(function(k){return k+'='+d.options[k]+'g';}).join(' '):'',d.claim||'',d.evid||'',d.reason||'']); });
+    R.download('airbag_summary.csv', R.csv(out)); };
+  $('impBtn').onclick=function(){ var r=R.importCodes($('impText').value); $('impMsg').textContent='นำเข้า '+r.added+' รหัส'+(r.bad?' · อ่านไม่ได้ '+r.bad+' รหัส':'')+' · รวมในเครื่อง '+r.total+' คน'; $('impText').value=''; loadClass(); };
+  loadClass();
+}
+R.demoClass=function(){ var out=[]; for(var n=1;n<=6;n++){ var at=[], srcs=['nan3','caco3','nahco3','ar'];
+    for(var j=0;j<3+n;j++) at.push({lv:1+(j%4),src:srcs[(j+n)%4],m:100+j*9,ok:j%3===2,ts:j});
+    out.push({id:'D'+n,name:'',research:{profile:{room:'5/1',no:'กลุ่ม '+n},airbag:{attempts:at,cleared:n%2?[1,2,3,4]:[1,2],passed:{},
+      design:n%2?{pick:n%4===1?'ar':'nan3',options:{nan3:118,ar:108},claim:'แบบอาร์กอนอัดเหมาะกว่าเพราะไม่มีสารพิษตกค้าง',evid:'ทั้งสองแบบพองได้ 54–66 L ที่ 5 และ 40 °C แต่ NaN₃ ให้โลหะ Na',reason:'ปริมาตรแปรผันตรงกับอุณหภูมิเคลวินเมื่อความดันและจำนวนโมลคงที่ จึงต้องเลือกจำนวนโมลที่อยู่กลางช่วง',ts:1}:null}}}); }
+  return out; };
+
+function show(){
+  var teacherMode=R.isTeacher||R.forceTeacher||R.demo;
+  var needLogin=R.mode==='cloud'&&!R.user&&!sessionStorage.getItem('pk_skip_login')&&!R.forceTeacher;
+  $('loginBox').hidden=!needLogin; $('studentView').hidden=needLogin||teacherMode; $('teacherView').hidden=needLogin||!teacherMode;
+  $('who').textContent=R.demo?'โหมดตัวอย่าง':(R.cloud()?(R.user.displayName||R.user.email)+(R.isTeacher?' (ครู)':''):'ไม่ได้ล็อกอิน · เก็บข้อมูลในเครื่องนี้');
+  var bm=$('btnMode'); bm.hidden=!R.isTeacher; bm.textContent='ดูหน้านักเรียน';
+  bm.onclick=function(){ var st=$('studentView').hidden; $('studentView').hidden=!st; $('teacherView').hidden=st; bm.textContent=st?'กลับหน้าครู':'ดูหน้านักเรียน'; if(st) initStudent(); };
+  if(needLogin) return;
+  if(teacherMode) initTeacher(); else initStudent();
+}
+$('lgBtn').onclick=function(){ $('lgMsg').textContent='กำลังเข้าสู่ระบบ…';
+  R.login($('lgEmail').value.trim(),$('lgPass').value).then(function(){return R.load();}).then(show,function(){ $('lgMsg').textContent='เข้าสู่ระบบไม่สำเร็จ ตรวจอีเมลและรหัสผ่านอีกครั้ง'; }); };
+$('lgSkip').onclick=function(){ sessionStorage.setItem('pk_skip_login','1'); show(); };
+R.init().then(show);
+})();
+</script>
+</body>
+</html>

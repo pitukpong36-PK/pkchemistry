@@ -1,5 +1,5 @@
 /* PKchemistry service worker — offline cache (works only when served over http/https) */
-const CACHE = 'pkchem-v39';
+const CACHE = 'pkchem-v40';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icon.svg', './data/media.json'];
 
 self.addEventListener('install', e => {
@@ -31,7 +31,9 @@ self.addEventListener('fetch', e => {
 
   if (isDoc || isData) {
     // ทุก ?fbclid=… / ?utm=… ของหน้าเว็บใช้แคชก้อนเดียว (ไม่งั้นแคชไฟล์ 2.9 MB ซ้ำทุกลิงก์ที่แชร์)
-    const key = req.mode === 'navigate' ? './index.html' : req;
+    // หน้าย่อย (เช่น research/*.html) แคชแยกตามชื่อไฟล์ ไม่ทับแคชของ index.html
+    const isIndex = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+    const key = req.mode === 'navigate' ? (isIndex ? './index.html' : url.origin + url.pathname) : req;
     const net = fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
       return res;
@@ -40,7 +42,7 @@ self.addEventListener('fetch', e => {
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000));
     e.respondWith(
       Promise.race([net, timeout]).catch(() =>
-        caches.match(key).then(c => c || caches.match('./index.html')).then(c => c || net))
+        caches.match(key).then(c => c || (isIndex ? caches.match('./index.html') : null)).then(c => c || net))
     );
     return;
   }

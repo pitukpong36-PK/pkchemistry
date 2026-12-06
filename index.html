@@ -1369,6 +1369,15 @@ html[data-theme="dark"] .pkw-tag { color:#5EEAD4; }
 @media (max-width:560px){ .pkw-grid { grid-template-columns:1fr; } .pkw-row { grid-template-columns:1fr; gap:0; } .pkw-lab { padding-top:6px; } }
 /* ── ปุ่มเกมในบทเรียน ── */
 .pk-m5link { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+/* ── ปุ่มลิงก์ในบทเรียน (เกม ม.5 + สื่อ ADI) ── */
+.pk-m5link .pk-lab { display:inline-flex; align-items:center; font-family:inherit; font-size:13px; font-weight:700; color:#FFF; border:none; border-radius:10px; padding:10px 16px; cursor:pointer; text-decoration:none; background:linear-gradient(135deg,#0F766E,#14B8A6); box-shadow:0 2px 6px rgba(0,0,0,.12); transition:transform .12s,box-shadow .12s; }
+.pk-m5link .pk-lab:hover { transform:translateY(-2px); box-shadow:0 5px 14px rgba(0,0,0,.18); }
+.pk-m5link .pk-adi { background:linear-gradient(135deg,#B45309,#F59E0B); }
+.td-research { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+.td-research a { display:block; border:1px solid var(--border); border-radius:12px; padding:12px 14px; color:var(--text); text-decoration:none; background:var(--bg); }
+.td-research a:hover { border-color:var(--teal); }
+.td-research b { font-family:'Prompt',sans-serif; display:flex; align-items:center; gap:6px; }
+.td-research span { display:block; font-size:13px; color:var(--muted); margin-top:4px; line-height:1.5; }
 /* ── เกม ม.5 ร่วมกัน ── */
 .m5-wrap { max-width:620px; margin:0 auto; }
 .m5-top { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; font-size:14px; color:var(--muted); margin-bottom:12px; }
@@ -2379,6 +2388,16 @@ html[data-theme="dark"] .c5 { --sc:#A78BFA; } html[data-theme="dark"] #statCount
       <div class="td-card purple"><div class="n" id="tdAvgChapters">0</div><div class="l">บทที่เรียนเฉลี่ย / 14</div></div>
       <div class="td-card amber"><div class="n" id="tdAvgQuiz">–</div><div class="l">คะแนนทดสอบเฉลี่ย</div></div>
       <div class="td-card green"><div class="n" id="tdQuizTaken">0</div><div class="l">ครั้งที่ทำแบบทดสอบ</div></div>
+    </div>
+    <div class="td-panel">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg>สื่อการสอนแบบโต้แย้ง (ADI) · เก็บข้อมูลงานวิจัย</h3>
+      <div class="td-sub" style="margin-bottom:10px;">เปิดด้วยบัญชีครูจะเห็นหน้าครูและข้อมูลของนักเรียนที่ล็อกอิน · นักเรียนที่ไม่ล็อกอินส่งงานด้วยรหัสส่งงาน · ลองหน้าครูด้วยข้อมูลตัวอย่างได้ที่ <a href="research/idea-board.html?demo=1" target="_blank" rel="noopener">กระดานไอเดีย</a> และ <a href="research/airbag-mission.html?demo=1" target="_blank" rel="noopener">ถุงลม</a></div>
+      <div class="td-research">
+        <a href="research/idea-board.html" target="_blank" rel="noopener"><b><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>กระดานไอเดีย</b><span>นักเรียนพิมพ์แนวคิดใน 5 นาที ครูจัดกลุ่มแนวคิด ระบบให้คะแนนคล่องแคล่ว ยืดหยุ่น ริเริ่มรายคน · โจทย์แก๊ส 8 ข้อ ไฟฟ้าเคมี 5 ข้อ</span></a>
+        <a href="research/airbag-mission.html" target="_blank" rel="noopener"><b><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>ภารกิจถุงลมนิรภัย</b><span>4 ด่าน ด่านสุดท้ายส่งแบบ 2 แบบพร้อมข้อกล่าวอ้าง หลักฐาน เหตุผล · หน้าครูสรุปจำนวนครั้งที่ลองและข้อโต้แย้ง</span></a>
+        <a href="research/argument-cards.html" target="_blank" rel="noopener"><b><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>การ์ดโต้แย้ง เรื่องแก๊ส</b><span>36 ใบ พิมพ์ A4 หน้าละ 9 ใบ พร้อมวิธีเล่น · ติ๊กช่องบนแถบเพื่อแสดงหน้าเฉลย</span></a>
+        <a href="research/argument-cards-electrochem.html" target="_blank" rel="noopener"><b><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>การ์ดโต้แย้ง เรื่องไฟฟ้าเคมี</b><span>36 ใบ ใช้กับแผนที่ 13–15 · ติ๊กช่องบนแถบเพื่อแสดงหน้าเฉลย</span></a>
+      </div>
     </div>
     <div class="td-panel">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-fire"/></svg>จุดอ่อนทั้งห้อง (รายบท)</h3>
@@ -10401,6 +10420,7 @@ html[data-theme="dark"] .c5 { --sc:#A78BFA; } html[data-theme="dark"] #statCount
           Mw = <span class="frac"><span class="n">(7.71 × 0.0821 × 309)</span><span class="d">2.88</span></span> = <strong>67.9 <span class="frac"><span class="n">g</span><span class="d">mol</span></span></strong><br>
           ลองสูตร: Cl(35.45) + 2O(16.00) = 67.45 <span class="frac"><span class="n">g</span><span class="d">mol</span></span> → <strong>ClO₂</strong> ✓
         </div>
+        <div class="pk-m5link"><a class="pk-lab pk-adi" href="research/airbag-mission.html" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>ภารกิจ: ออกแบบถุงลมนิรภัย</a></div>
       </div>
 
       <!-- ── SECTION 6: กฎดาลตัน ── -->
@@ -10615,6 +10635,7 @@ html[data-theme="dark"] .c5 { --sc:#A78BFA; } html[data-theme="dark"] #statCount
         <figure class="pk-fig"><img src="img/lessons/c3-gas-apps.webp" width="1200" height="675" loading="lazy" alt="การประยุกต์ใช้สมบัติของแก๊ส"><figcaption>แก๊สในชีวิตจริง: ถังอากาศอัดของนักดำน้ำ · บอลลูนอากาศร้อน (อากาศร้อนความหนาแน่นต่ำ) · หม้อความดัน · สเปรย์อัดแก๊ส · สูบลมยางจักรยาน</figcaption></figure>
         <figure class="pk-fig pk-dia"><a href="img/lessons/dg-gas-airbag-flow.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="img/lessons/dg-gas-airbag-flow.webp" width="1400" height="740" loading="lazy" alt="กระบวนการทำงานของถุงลมนิรภัย"></a><figcaption>ถุงลมนิรภัย 6 ขั้น: เซนเซอร์ตรวจการชน → จุดระเบิด → 2NaN₃ → 2Na + 3N₂ → ถุงพองใน ~0.03 s (ใช้ PV = nRT คำนวณ NaN₃) → กำจัด Na → แก๊สออกทางรูระบาย</figcaption></figure>
         <figure class="pk-fig pk-dia"><a href="img/lessons/dg-gas-balloon-flow.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="img/lessons/dg-gas-balloon-flow.webp" width="1400" height="740" loading="lazy" alt="บอลลูนลมร้อนลอยได้อย่างไร"></a><figcaption>บอลลูนลมร้อน: เผาให้อากาศร้อน → อากาศขยายตัว (กฎของชาร์ล) → อากาศบางส่วนออก → ความหนาแน่นลดลง → แรงลอยตัวมากกว่าน้ำหนัก</figcaption></figure>
+        <div class="pk-m5link"><a class="pk-lab pk-adi" href="research/idea-board.html?p=c1-tire" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>กระดานไอเดีย: ยางรถหน้าร้อน</a></div>
       </div>
 
       <div class="content-section">
@@ -15086,6 +15107,7 @@ html[data-theme="dark"] .c5 { --sc:#A78BFA; } html[data-theme="dark"] #statCount
         <figure class="pk-fig pk-dia"><a href="img/lessons/dg-ec-battery-volts.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="img/lessons/dg-ec-battery-volts.webp" width="1400" height="895" loading="lazy" alt="ศักย์ไฟฟ้าของเซลล์ในชีวิตประจำวัน"></a><figcaption>ศักย์ของเซลล์ที่ใช้จริง: ถ่านไฟฉาย อัลคาไลน์ เซลล์เงิน 1.5 V · เซลล์เชื้อเพลิง H₂–O₂ 1.23 V · ตะกั่ว–กรด 2 V ต่อเซลล์ · ลิเทียมไอออน 3.7 V</figcaption></figure>
         <figure class="pk-fig pk-dia"><a href="img/lessons/dg-ec-rust-drop.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="img/lessons/dg-ec-rust-drop.webp" width="1364" height="823" loading="lazy" alt="การเกิดสนิมใต้หยดน้ำ"></a><figcaption>สนิมใต้หยดน้ำ: กลางหยด (O₂ น้อย) เป็นแอโนด Fe → Fe²⁺ + 2e⁻ · ขอบหยด (O₂ มาก) เป็นแคโทด O₂ + 2H₂O + 4e⁻ → 4OH⁻ · ได้ Fe₂O₃·xH₂O</figcaption></figure>
         <figure class="pk-fig pk-dia"><a href="img/lessons/dg-ec-zn-sn.webp" target="_blank" rel="noopener" title="เปิดภาพขนาดเต็ม"><img src="img/lessons/dg-ec-zn-sn.webp" width="1400" height="685" loading="lazy" alt="เหล็กอาบสังกะสีเทียบเหล็กเคลือบดีบุก"></a><figcaption>เมื่อผิวเคลือบมีรอยถลอก: เหล็กอาบสังกะสี Zn ว่องไวกว่า Fe จึงถูกออกซิไดซ์แทน เหล็กไม่เป็นสนิม · เหล็กเคลือบดีบุก Fe ว่องไวกว่า Sn จึงผุเร็วขึ้นที่รอยถลอก</figcaption></figure>
+        <div class="pk-m5link"><a class="pk-lab pk-adi" href="research/idea-board.html?p=e3-rust" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>กระดานไอเดีย: ป้องกันสนิม</a></div>
       </div>
 
       <div class="content-section">
@@ -19469,7 +19491,7 @@ function showChapter(chapterId) {
 document.getElementById('nav-welcome').classList.add('active');
 
 // ─── เวอร์ชันเว็บ (ใช้ยืนยันว่าโหลดตัวล่าสุดแล้ว — ต้องตรงกับ CACHE ใน sw.js) ───
-const APP_VERSION = 'v39';  /* v4: คลังสื่อฝังข้อมูลในหน้า เปิดแบบ offline ได้ */
+const APP_VERSION = 'v40';  /* v4: คลังสื่อฝังข้อมูลในหน้า เปิดแบบ offline ได้ */
 (function stampVersion() {
   try { console.log('%cPKchemistry ' + APP_VERSION, 'color:#14B8A6;font-weight:700;font-size:13px'); } catch (e) {}
   function paint() {
