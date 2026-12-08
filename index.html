@@ -2147,6 +2147,19 @@ html[data-theme="dark"] [style*="background: #F9F9F9" i]:not(svg):not(img),
 html[data-theme="dark"] [style*="background-color:#F9F9F9" i]:not(svg):not(img) { background:#0F172A !important; }
 html[data-theme="dark"] .mv-lang.th, html[data-theme="dark"] .ml-ipst, html[data-theme="dark"] .td-selftest, html[data-theme="dark"] .hub-tag, html[data-theme="dark"] .about-tag { color:#5EEAD4 !important; }
 html[data-theme="dark"] .c5 { --sc:#A78BFA; } html[data-theme="dark"] #statCount3 { color:#A78BFA !important; }
+/* ── ขั้นตอนเฉลยทั้งหมดเป็นสีแดง (v41) ── */
+.solution-content { background:#FEF2F2; border-left-color:#DC2626; color:#DC2626; }
+.solution-content * { color:#DC2626 !important; }
+.solution-content strong, .solution-content b { color:#B91C1C !important; }
+.pkw-ans { border-top-color:rgba(220,38,38,.35); }
+html[data-theme="dark"] .solution-content { background:#2A1215; border-left-color:#EF4444; color:#FCA5A5; }
+html[data-theme="dark"] .solution-content * { color:#FCA5A5 !important; }
+html[data-theme="dark"] .solution-content strong, html[data-theme="dark"] .solution-content b { color:#F87171 !important; }
+html[data-theme="dark"] .solution-content tr, html[data-theme="dark"] .solution-content th, html[data-theme="dark"] .solution-content td { background:transparent !important; border-color:#7F1D1D !important; }
+@media print {
+  .solution-details[open] .solution-content, .solution-content { background:#fff !important; color:#DC2626 !important; }
+  .solution-content * { color:#DC2626 !important; }
+}
 </style>
 </head>
 <body>
